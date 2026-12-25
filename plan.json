@@ -1,0 +1,9 @@
+{
+ "total": 4,
+ "items": {
+  "1": {"prompt":"صغ اسم الفاعل من كتب","answer":"كاتب","marks":2,"source":"مثال افتراضي 1","lesson":"المشتقات","level":"تطبيق","difficulty":"سهل"},
+  "2A": {"prompt":"زن كلمة محمود","answer":"مفعول","marks":2,"source":"مثال افتراضي 2","lesson":"الميزان","level":"تطبيق","difficulty":"سهل"},
+  "2B": {"prompt":"زن كلمة غفور","answer":"فعول","marks":2,"source":"مثال افتراضي 3","lesson":"الميزان","level":"تطبيق","difficulty":"سهل"}
+ },
+ "paths":{"أ":["1","2A"],"ب":["1","2B"]}
+}
