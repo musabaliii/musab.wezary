@@ -1,0 +1,26 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>musab.wezary</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#eff4f2;color:#17362f;font:17px/1.7 Tahoma,Arial}main{max-width:760px;margin:auto;padding:25px}header{display:flex;justify-content:space-between;align-items:center}b,a{color:#096955}section{background:white;padding:22px;border-radius:18px;margin:14px 0}h1{font-size:26px;margin:12px 0 0}p{margin:4px 0 12px}label{display:block;font-weight:bold}input,select,textarea,button{font:inherit;border-radius:9px;padding:8px;width:100%;border:1px solid #adc7be;color:inherit;background:white;margin:4px 0 12px}button{background:#075e50;color:white;cursor:pointer;margin:0}textarea{resize:vertical;font-size:16px}div{display:grid;grid-template-columns:2fr 1fr;gap:12px}small{color:#45635c}@media(max-width:490px){main{padding:12px}div{display:block}section{padding:14px}}</style>
+<main><header><b dir="ltr">musab.wezary</b><a href="SKILL.md">المهارة والفهرس</a></header>
+<h1>إعداد طلب امتحان اللغة العربية</h1><p>الصف الثالث المتوسط · المنهج العراقي</p>
+<section><form id="form"><div><label>نوع الامتحان<select id="mode"><option>شامل</option><option>القواعد فقط</option><option>الأدب والنصوص فقط</option><option>الإملاء فقط</option><option>الإنشاء فقط</option></select></label>
+<label>الدرجة الكلية<input id="total" inputmode="numeric" value="١٠٠" required pattern="[٠-٩0-9]+"></label></div>
+<label>الدروس أو الصفحات والاستثناءات<input id="scope" placeholder="مثلاً المشتقات وأسلوب الشرط"></label>
+<div><label>سياسة الترك<select id="leave"><option>دون ترك، مع اختيار موضوع واحد عند ورود الإنشاء</option><option>دون أي اختيار حتى في الإنشاء</option><option>اقترح بدائل متكافئة وبيّن درجات الترك</option></select></label><label>النماذج<select id="copies"><option>نموذج واحد</option><option>نموذجان متكافئان</option></select></label></div>
+<label>مصدر الأسئلة<select id="source"><option>ابدأ بالوزاري ثم أكمل من المنهج مع توثيق التعديلات</option><option>وزاري منقول حصراً بعد مطابقة الصورة، وبيّن أي نقص</option><option>تدريبات مؤلّفة بالنمط الوزاري مع تمييزها صراحة</option></select></label></form></section>
+<section><label>الطلب الجاهز<textarea id="out" rows="7" readonly></textarea></label><button id="copy">نسخ الطلب</button><small id="note" role="status">ألصق الطلب في المساعد المتاح له مجلد المهارة.</small></section></main>
+<script>
+const el=id=>document.getElementById(id),val=id=>el(id).value;
+function render(){
+const n=Number(val('total').replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)));
+el('copy').disabled=!(/^[٠-٩0-9]+$/.test(val("total"))&&Number.isSafeInteger(n)&&n>0);
+el('out').value=el('copy').disabled?'أدخل درجة صحيحة موجبة.':[
+'استخدم $musab-wezary لإعداد امتحان اللغة العربية للثالث المتوسط العراقي.',
+'النوع المطلوب «'+val('mode')+'». المجموع لكل نموذج '+val('total')+' درجة.',
+'النطاق '+(val('scope').trim()||'كامل المقرر ضمن الأقسام المختارة')+'.',
+val('copies')+'. '+val('leave')+'. '+val('source')+'.',
+'سلّم ورقة الطالب ومفتاح المدرّس في ملفي Word منفصلين، مع جدول المواصفات وتصنيف الصعوبة وتدقيق درجات كل مسار.'].join('\n');
+el('note').textContent='ألصق الطلب في المساعد المتاح له مجلد المهارة.'}
+el('mode').onchange=()=>{el('total').value=['١٠٠','٣٠','٢٠','١٠','٢٠'][el('mode').selectedIndex];render()};
+el('form').oninput=render;el('form').onsubmit=e=>e.preventDefault();
+el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(val('out'));el('note').textContent='نُسخ الطلب.'}catch{el('out').select();el('note').textContent='الطلب محدد. استخدم أمر النسخ من جهازك.'}};render();
+</script></html>
